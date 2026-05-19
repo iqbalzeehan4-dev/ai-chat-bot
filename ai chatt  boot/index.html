@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>QyroMind AI | Cyberpunk Sign & Login</title>
+    
+    <!-- Bootstrap 5 + Icons + Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP & Three.js -->
+    
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="app-wrapper">
+        <!-- Futuristic Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-futuristic fixed-top px-3 py-2">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                    <i class="fas fa-brain logo-icon" style="color: #0ff;"></i>
+                    <span class="brand-name fs-3 fw-bold">QyroMind AI</span>
+                </a>
+                <div class="ms-auto d-flex gap-3 align-items-center">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-info rounded-pill px-4 dropdown-toggle" type="button" data-bs-toggle="dropdown" style="border-color: cyan; backdrop-filter: blur(5px);">
+                            <i class="fas fa-user-astronaut me-2"></i>Access
+                        </button>
+                        <ul class="dropdown-menu dropdown-futuristic">
+                            <li><a class="dropdown-item" href="index.html" id="nav-login"><i class="fas fa-sign-in-alt me-2"></i>Login</a></li>
+                            <li><a class="dropdown-item" href="index.html" id="nav-signup"><i class="fas fa-user-plus me-2"></i>Sign Up</a></li>
+                            <li><a class="dropdown-item" href="index.html" id="nav-register"><i class="fas fa-id-card me-2"></i>Register</a></li>
+                        </ul>
+                    </div>
+                    <a href="ai.html" id="ai-page-link" class="btn btn-neon rounded-pill px-3"><i class="fas fa-microchip me-1"></i> AI Page</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- LOGIN / SIGNUP BEAUTIFUL SECTION with 3D structure -->
+        <div id="auth-section" class="container d-flex justify-content-center align-items-center" style="min-height: 100vh; padding-top: 90px;">
+            <div class="row w-100 justify-content-center">
+                <div class="col-lg-5 col-md-7 col-11">
+                    <div class="auth-card p-4 p-md-5 position-relative overflow-hidden">
+                        <!-- 3D Holographic ring inside card for extra structure -->
+                        <div class="card-3d-object" id="card3dObject"></div>
+                        <div class="text-center mb-4">
+                            <i class="fas fa-brain fa-3x" style="color: cyan; filter: drop-shadow(0 0 12px cyan);"></i>
+                            <h2 class="mt-3 fw-bold" id="auth-title">Join QyroMind</h2>
+                            <p class="text-info" id="auth-subtitle">Create your neural identity</p>
+                        </div>
+                        <div class="d-flex gap-2 mb-4">
+                            <button class="btn btn-outline-info w-50 rounded-pill" id="login-tab-btn">Login</button>
+                            <button class="btn btn-outline-info w-50 rounded-pill" id="signup-tab-btn">Sign Up</button>
+                        </div>
+                        <form id="auth-form">
+                            <div id="login-fields">
+                                <div class="mb-3">
+                                    <label><i class="fas fa-envelope me-1"></i> Email</label>
+                                    <input type="email" class="form-control form-control-neon" id="login-email" placeholder="neural@qyro.ai">
+                                </div>
+                                <div class="mb-3 position-relative">
+                                    <label><i class="fas fa-lock me-1"></i> Password</label>
+                                    <input type="password" class="form-control form-control-neon" id="login-password" placeholder="••••••">
+                                    <i class="fas fa-eye-slash password-toggle position-absolute" style="right: 20px; bottom: 15px;" id="toggle-login-pwd"></i>
+                                </div>
+                            </div>
+                            <div id="signup-fields" style="display: none;">
+                                <div class="mb-3">
+                                    <label><i class="fas fa-user-astronaut me-1"></i> Full Name</label>
+                                    <input type="text" class="form-control form-control-neon" id="signup-name" placeholder="Neo Cortex">
+                                </div>
+                                <div class="mb-3">
+                                    <label><i class="fas fa-envelope me-1"></i> Email</label>
+                                    <input type="email" class="form-control form-control-neon" id="signup-email" placeholder="cyber@qyro.ai">
+                                </div>
+                                <div class="mb-3 position-relative">
+                                    <label><i class="fas fa-key me-1"></i> Password</label>
+                                    <input type="password" class="form-control form-control-neon" id="signup-password" placeholder="Create strong password">
+                                    <i class="fas fa-eye-slash password-toggle position-absolute" style="right: 20px; bottom: 15px;" id="toggle-signup-pwd"></i>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" style="background-color: #0ff;">
+                                        <label class="form-check-label small">I agree to the <a href="#" class="text-info">Neural Accord</a></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-neon w-100 py-2 rounded-pill fw-bold" id="auth-submit-btn">
+                                <i class="fas fa-arrow-right-to-bracket me-2"></i> <span id="btn-text">Authenticate</span>
+                            </button>
+                        </form>
+                        <div class="mt-4 text-center">
+                            <p class="text-secondary">Or continue with</p>
+                            <div class="d-flex justify-content-center gap-3">
+                                <button class="btn social-btn rounded-circle"><i class="fab fa-google"></i></button>
+                                <button class="btn social-btn rounded-circle"><i class="fab fa-github"></i></button>
+                                <button class="btn social-btn rounded-circle"><i class="fab fa-discord"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI CHAT PAGE (placeholder for completeness) -->
+        <div id="ai-chat-section" style="display: none; padding-top: 80px; padding-bottom: 30px;">
+            <div class="container text-center text-white">
+                <h1>QyroMind Core Active</h1>
+                <p>Chat interface ready. (Full version with sidebar, 3D hologram, etc.)</p>
+                <button class="btn btn-neon" id="backToAuth">Back to Sign/Login</button>
+            </div>
+        </div>
+    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
